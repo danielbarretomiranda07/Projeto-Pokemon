@@ -1,0 +1,17 @@
+.main label {
+    margin: 0.8% 0 ;
+    display: flex;
+    justify-content: space-between;
+}
+
+.main label span {
+    padding-right: 5px;
+}
+
+label input[type="text"] {
+    border-radius: 5px;
+    background-color:  white;
+    border: 1px;
+    margin-bottom: 0.25em;
+    padding-left : 0.3em;
+}

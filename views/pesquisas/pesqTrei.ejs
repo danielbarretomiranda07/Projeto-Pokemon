@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisar Treinadores</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/search.css">
+    <link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+    <nav>
+        <a href="/pesquisarTreinador" class="ativo">Pesquisar em Treinadores</a>
+        <a href="/pesquisarPokemon">Pesquisar em Pokemons</a>
+        <a href="/pesquisarBatalha">Pesquisar em Batalhas</a>
+    </nav>
+    <div>
+        <a href="/cadastrarTreinador" class="btn-cadastrar">Cadastrar Treinador</a>
+    </div>
+    <form action="/pesquisarTreinador" method="get">
+        <input type="search" name="data" placeholder="Pesquisr em nome ou cidade ou idade">
+        <button type="submit">Pesquisar</button>
+    </form>
+    <h1 class="titulo">Lista de treinadores</h1>
+
+    <% if(treinadores.length != 0) { %>
+        <div class="tabela">
+            <div class="topoTabela">
+                <div>Nome</div>
+                <div>Idade</div>
+                <div>Cidade</div>
+            </div>
+            <% treinadores.forEach((treinador) => { %>
+                <a href="/informacoesTreinador?id_treinador=<%= treinador.id_treinador %>" class="linhaTabela">
+                    <div><%= treinador.nome %></div>
+                    <div><%= treinador.idade %></div>
+                    <div><%= treinador.cidade %></div>
+                </a>    
+            <% }) %>
+        </div>
+    <% } else { %>
+        <h2 class="aviso">Não foi encontrado pokemons. <a href="/pesquisarTreinador">Voltar</a>.</h2>
+    <% }%>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/infoTreinador.css">
+    <link rel="stylesheet" href="/css/form.css">
+    <title><%= treinador.nome %></title>
+</head>
+<body>
+    <a href="/pesquisarTreinador" class="btn-voltar">Voltar</a>
+    <h1 class="titulo">Modificar Treinador</h1>
+    <form class="form" method="POST" action="/atualizarTreinador" id="form">
+        <div class="main" style="margin-right: 0;">
+            <div class="linha">
+                <span>ID:</span>
+                <input type="text" name="inputId" disabled value="<%= treinador.id_treinador %>" style="background-color: rgb(180, 157, 157);" > <input hidden type="text" name="inputIdHidden" value="<%= treinador.id_treinador %>">
+            </div>
+            <div class="linha">
+                <span>Nome:</span>                
+                <input type="text" name="inputNome" id="inputNome" value="<%= treinador.nome %>"> 
+            </div>
+            <div class="linha">
+                <span>Idade:</span>
+                <input type="number" name="inputIdade" id="inputIdade" value="<%= treinador.idade %>"> 
+            </div>
+            <div class="linha">
+                <span>Cidade:</span>
+                <input type="text" name="inputCidade" id="inputCidade" value="<%= treinador.cidade %>"> 
+            </div>
+            <div class="linha">
+                <button type="submit" id="btnUpdate">Atualizar</button>
+                <button type="submit" id="btnDelete">Excluir</button>
+            </div>
+        </div>
+    </form>
+
+    <script>
+        document.getElementById('form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            if(event.submitter.id == 'btnUpdate') {
+                if(document.getElementById('inputNome').value == '') {
+                    alert('Preencha o campo de nome!')
+                    return
+                }
+
+                if(document.getElementById('inputIdade').value == '') {
+                    alert('Preencha o campo de idade!')
+                    return
+                }
+
+                if(document.getElementById('inputCidade').value == '') {
+                    alert('Preencha o campo da cidade')
+                    return
+                }
+                event.target.action = '/atualizarTreinador'
+            } else {
+                event.target.action = '/deletarTreinador'
+            }
+            event.target.submit()
+        })
+    </script>
+</body>
+</html>

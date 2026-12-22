@@ -1,0 +1,45 @@
+/* geral */
+
+body {
+    background-color: rgb(244, 237, 237);
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.titulo {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.aviso {
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+a {
+    text-decoration: none;
+}
+
+.btn-voltar,
+.btn-cadastrar {
+    display: inline-block;
+    margin: 16px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+    background-color: #8b0000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.2s;
+}
+
+.btn-voltar:hover,
+.btn-cadastrar:hover {
+    background-color: #600000;
+}

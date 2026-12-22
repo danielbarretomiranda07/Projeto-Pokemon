@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa Batalha</title>
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/search.css">
+    <link rel="stylesheet" href="/css/card-batalha.css">
+</head>
+<body>
+    <nav>
+        <a href="/pesquisarTreinador">Pesquisar em Treinadores</a>
+        <a href="/pesquisarPokemon">Pesquisar em Pokemons</a>
+        <a href="/pesquisarBatalha" class="ativo">Pesquisar em Batalhas</a>
+    </nav>
+    <div>
+        <a href="/cadastrarBatalha" class="btn-cadastrar">Cadastrar Batalha</a>
+    </div>
+    <form action="/pesquisarBatalha" method="get">
+        <input type="search" name="data" placeholder="Pesquisar em Treinador ou Pokemon">
+        <button type="submit">Pesquisar</button>
+    </form>
+    <h1 class="titulo">Lista de Batalhas</h1>
+    <div class="container">
+        <% batalhas.forEach(batalha => { %>
+            <a class="card" href="/informacoesBatalha?id_batalha=<%= batalha.id_batalha %>"> 
+                <div class="oponente tamanho">
+                    <h3 class="nome-p"><%= batalha.nome_p1 %></h3>
+                    <div class="imagem">
+                        <img src=<%= batalha.img_p1 %>>
+                    </div>
+                    <h3 class="nome-t">Treinador: <%= batalha.nome_t1 %></h3>
+                </div>
+                <div class="tamanho">
+                    <h2 class="dourado">Vencedor: <%= batalha.nome_tv %></h2>
+                    <h1>X</h1>
+                    <h2>
+                        <%
+                            const date = new Date(batalha.data)
+                            
+                            const options = { year: 'numeric', month: '2-digit', day: '2-digit' }
+                            
+                            const formattedDate = date.toLocaleDateString('pt-BR', options)
+                            %>
+                        <%= formattedDate %>
+                    </h2>
+                    
+                </div>
+                <div class="oponente tamanho">
+                    <h3 class="nome-p"><%= batalha.nome_p2 %></h3>
+                    <div class="imagem">
+                        <img src=<%= batalha.img_p2 %>>
+                    </div>
+                    <h3 class="nome-t">Treinador: <%= batalha.nome_t2 %></h3>
+                </div>
+            </a>
+        <% }) %>
+    </div>
+</body>
+</html>

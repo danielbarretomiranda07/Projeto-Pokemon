@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Pokemon</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/form.css">
+    <link rel="stylesheet" href="/css/card-pokemon.css">
+</head>
+<body>
+    <a href="/pesquisarPokemon" class="btn-voltar">Voltar</a>
+    <h1 class="titulo">Cadastrar Pokemon</h1>
+    <form action="/insertPokemon" method="POST" class="form" id="form">
+        <div class="main">
+            <div class="linha">
+                <label for="inputNome">Nome: </label>
+                <input type="text" name="inputNome" id="inputNome">
+            </div>
+            <div class="linha">
+                <label for="inputTipo">Tipo: </label>
+                <input type="text" name="inputTipo" id="inputTipo">
+            </div>
+            <div class="linha">
+                <label for="inputNvl">Nível: </label>
+                <input type="number" name="inputNvl" id="inputNvl">
+            </div>
+            <div class="linha">
+                <label for="inputImg">Imagem: </label>
+                <textarea name="inputImg" id="inputImg"></textarea>
+            </div>
+            <div class="linha">
+                <label for="inputTreinador">Treinador: </label>
+                <select name="inputTreinador" id="inputTreinador">
+                    <option selected value="">Treinador</option>
+                </select>
+            </div>
+            <button type="submit">Cadastrar</button>
+        </div>
+        <div class="card">
+            <h2 class="nome" id="inputNomePreview">Nome do Pokemon</h2>
+            <div class="imagem">
+                <img id="imgPokemon" src="https://dummyimage.com/300x400/ffffff/ffffff">
+            </div>
+            <div class="texto">
+                <p class="tipo">Tipo: <span id="inputTipoPreview">Tipo</span></p>
+                <p class="lv">Nível: <span id="inputNvlPreview">Nível</span></p>
+            </div>
+        </div>
+    </form>
+    <script>
+        const form = document.getElementById('form');
+        
+        form.addEventListener('input', (event) => {
+            const input = event.target;
+
+            if(input.name != 'inputImg') {
+                document.getElementById(`${input.name}Preview`).innerHTML = input.value
+            } else {
+                document.getElementById('imgPokemon').src = input.value
+            }
+        });
+
+        form.addEventListener('submit', (event) => {
+            console.log('teste')
+            event.preventDefault();
+
+            if(document.getElementById('inputNome').value == '') {
+                alert('Preencha o campo de nome!')
+                return
+            }
+
+            if(document.getElementById('inputTipo').value == '') {
+                alert('Preencha o campo de tipo!')
+                return
+            }
+
+            if(document.getElementById('inputNvl').value == '') {
+                alert('Preencha o campo de nível!')
+                return
+            }
+
+            if(document.getElementById('inputImg').value == '') {
+                alert('Preencha o campo do link da imagem!')
+                return
+            }
+            
+            if(document.getElementById('inputTreinador').value == '') {
+                alert('Escolha o treinador desse pokemon')
+                return
+            }
+
+            event.target.submit()
+            
+        });
+
+        fetch('/listaTreinadores')
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(treinador => {
+                    let option = document.createElement('option')
+                    option.value = treinador.id_treinador
+                    option.innerHTML = treinador.nome
+                    document.getElementById('inputTreinador').appendChild(option)
+                });
+            })
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Treinador</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/form.css">
+</head>
+<body>
+    <a href="/pesquisarTreinador" class="btn-voltar">Voltar</a>
+    <h1 class="titulo">Cadastrar Pokemon</h1>
+    <form action="/insertTreinador" method="POST" class="form" id="form">
+        <div class="main" style="margin-right: 0;">
+            <div class="linha">
+                <label for="inputNome">Nome: </label>
+                <input type="text" name="inputNome" id="inputNome">
+            </div>
+            <div class="linha">
+                <label for="inputIdade">Idade: </label>
+                <input type="text" name="inputIdade" id="inputIdade">
+            </div>
+            <div class="linha">
+                <label for="inputCidade">Cidade: </label>
+                <input type="text" name="inputCidade" id="inputCidade">
+            </div>
+            <button type="submit">Cadastrar</button>
+        </div>
+    </form>
+    <script>
+        const form = document.getElementById('form');
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            if(document.getElementById('inputNome').value == '') {
+                alert('Preencha o campo de nome!')
+                return
+            }
+
+            if(document.getElementById('inputIdade').value == '') {
+                alert('Preencha o campo de idade!')
+                return
+            }
+
+            if(document.getElementById('inputCidade').value == '') {
+                alert('Preencha o campo da cidade')
+                return
+            }
+
+            event.target.submit()
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+.tabela {
+    width: 100%;
+    max-width: 800px;
+    margin: 2% auto;
+    border-collapse: collapse;
+}
+
+.tabela > div:first-child {
+    border-radius: 10px 10px 0 0;
+}
+
+.tabela > .linhaTabela:last-child {
+    border-radius: 0 0 10px 10px;
+}
+
+.topoTabela {
+    border-radius: 10px;
+    background-color: #8B0000;
+    color: white;
+    display: flex;
+    padding: 15px;
+    font-weight: bold;
+}
+
+.topoTabela div {
+    flex: 1;
+    text-align: center;
+}
+
+.linhaTabela {
+    background-color: rgb(158, 134, 134);
+    color: black;
+    display: flex;
+    padding: 15px;
+    border-top: 1px solid #ffffff;
+    color: white;
+}
+
+.linhaTabela div {
+    flex: 1;
+    text-align: center;
+}
+
+.linhaTabela:hover {
+    border: solid 2px #be0a0a;
+    font-size: 1.06em;
+}

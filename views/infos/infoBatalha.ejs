@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batalha <%= batalha.id_batalha %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/form.css">
+    <link rel="stylesheet" href="/css/card-batalha.css">
+</head>
+<body>
+    <a href="/pesquisarBatalha" class="btn-voltar">Voltar</a>
+    <h1 class="titulo">Modificar Batalha</h1>
+    <form method="post" action="/atualizarBatalha" id="form" class="form">
+        <div class="main" style="margin: 0;">
+            <div class="linha">
+                <label for="inputId">ID Batalha: </label> 
+                <input type="text" name="inputId" disabled value="<%= batalha.id_batalha %>"><input hidden type="text" name="inputIdHidden" value="<%= batalha.id_batalha %>">
+            </div>
+            <div class="linha"><h3>Informações Treinador 1:</h3></div>
+            <div class="linha">
+                <label for="inputIdTreinador1">ID:</label>
+                <input type="number" min="1" max="<%= treinadores.length %>" id="inputIdTreinador1" name="inputIdTreinador1" value="<%= batalha.id_t1 %>" data-nome="<%= batalha.nome_t1 %>">
+            </div>
+            <div class="linha">
+                <label for="inputIdPokemon1">Pokemon:</label>
+                <select name="inputIdPokemon1" id="selectP1" data-nome="<%= batalha.nome_p1 %>">
+                </select>
+            </div>
+            <div class="linha"><h3>Informações Treinador 2:</h3></div>
+            <div class="linha">
+                <label for="inputIdTreinador2">ID:</label>
+                <input type="number" min="1" max="<%= treinadores.length %>" id="inputIdTreinador2" name="inputIdTreinador2" value="<%= batalha.id_t2 %>" data-nome="<%= batalha.nome_t2 %>">
+            </div>
+            <div class="linha">
+                <label for="inputPokemon2">Pokemon:</label>
+                <select name="inputIdPokemon2" id="selectP2" data-nome="">
+                </select>
+            </div>
+            <div class="linha">
+                <h3>Vencedor:</h3>
+                <select id="selectTV" name="inputIdTreinadorVencedor" value="<%= batalha.id_tv %>">
+                    <option id="tv1" value="<%= batalha.id_t1 %>" data-nome="<%= batalha.nome_t1 %>">Treinador 1</option>
+                    <option id="tv2" value="<%= batalha.id_t2 %>" data-nome="<%= batalha.nome_t2 %>">Treinador 2</option>
+                </select>            
+            </div>
+            <div class="linha">
+                <% const data = batalha.data.toISOString().substring(0, 10) %>
+                Data: <input type="date" name="inputData" value="<%= data %>">
+            </div>
+            <div class="linha">
+                <button type="submit" id="btnUpdate">Atualizar</button>
+                <button type="submit" id="btnDelete">Excluir</button>
+            </div>
+        </div>
+    </form>
+
+    <h1 class="titulo">Preview</h1>
+    <div class="container">
+        <div class="card">
+            <div class="oponente tamanho">
+                <h3 class="nome-p" id="nome_p1"><%= batalha.nome_p1 %></h3>
+                <div class="imagem">
+                    <img id="img_p1" width="30%" src=<%= batalha.img_p1 %>>
+                </div>
+                <h3 class="nome-t" id="nome_t1">Treinador: <%= batalha.nome_t1 %></h3>
+            </div>
+            <div class="tamanho">
+                <h2 class="dourado" id="nome_tv">Vencedor: <%= batalha.nome_tv %></h2>
+                <h1>X</h1>
+                <h2 id="data"><%= batalha.data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }) %></h2>
+            </div>
+            <div class="oponente tamanho">
+                <h3 class="nome-p" id="nome_p2"><%= batalha.nome_p2 %></h3>
+                <div class="imagem">
+                    <img id="img_p2" width="30%" src=<%= batalha.img_p2 %>>
+                </div>
+                <h3 class="nome-t" id="nome_t2">Treinador: <%= batalha.nome_t2 %></h3>
+            </div>
+        </div>
+    </div>
+    <script>
+        const inputT1 = document.getElementById('inputIdTreinador1')
+        const inputT2 = document.getElementById('inputIdTreinador2')
+        const inputTV = document.getElementById('selectTV')
+        
+        const p1 = document.getElementById('selectP1')
+        const p2 = document.getElementById('selectP2')
+
+        const btnUpdate = document.getElementById('btnUpdate')
+        const btnDelete = document.getElementById('btnDelete')
+        
+        const listaPokemons = JSON.parse(`<%- JSON.stringify(listaPokemons).replace(/<\//g, '<\\/') %>`)
+        const treinadores = JSON.parse(`<%- JSON.stringify(treinadores).replace(/<\//g, '<\\/') %>`)
+        
+        function options(id_treinador) {
+            let listaOptions = ''
+            listaPokemons.forEach(i => { 
+                if(i.id_treinador == id_treinador) {
+                    listaOptions += `<option data-nome="${i.nome}" value="${i.id_pokemon}">${i.nome}</option>`
+                }
+            })
+            return listaOptions
+        }
+
+        function atualizarPreviewP(select, input, nome, img) {
+            const option = select.options[select.selectedIndex]
+            document.getElementById(nome).innerHTML = option.getAttribute('data-nome')
+            listaPokemons.forEach(i => {
+                if((i.id_treinador == input.value) && (select.value == i.id_pokemon)) {
+                    document.getElementById(img).src = i.img
+                }
+            })
+        }
+
+        function atualizarVencedor(id, input) {
+            document.getElementById(id).value = input.value
+            document.getElementById(id).setAttribute('data-nome', input.getAttribute('data-nome'))
+            inputTV.value = inputTV.options[inputTV.selectedIndex].value
+            inputTV.setAttribute('data-nome', inputTV.options[inputTV.selectedIndex].getAttribute('data-nome'))
+            document.getElementById('nome_tv').innerHTML = "Vencedor: " + inputTV.getAttribute('data-nome')
+            console.log(inputTV.options[inputTV.selectedIndex].value)
+        }
+
+        document.addEventListener('DOMContentLoaded', (event) => {
+            p1.innerHTML = options(inputT1.value)
+            p2.innerHTML = options(inputT2.value)
+
+            p1.value = "<%= batalha.id_p1 %>"
+            p2.value = "<%= batalha.id_p2 %>"
+
+            console.log(p1.value, '\n\n', p2.value)
+        })
+
+        inputT1.addEventListener('input', (event) => {
+            p1.innerHTML = options(inputT1.value)
+            document.getElementById('nome_t1').innerHTML = "Treinador: " + treinadores[inputT1.value - 1].nome
+            inputT1.setAttribute('data-nome', treinadores[inputT1.value - 1].nome)
+            atualizarPreviewP(p1, inputT1, 'nome_p1', 'img_p1')
+            if(inputT1.value == inputT2.value) btnUpdate.disabled = true
+            else btnUpdate.disabled = false
+            atualizarVencedor('tv1', inputT1)   
+        })
+        
+        inputT2.addEventListener('input', (event) => {
+            p2.innerHTML = options(inputT2.value)
+            document.getElementById('nome_t2').innerHTML = "Treinador: " + treinadores[inputT2.value - 1].nome
+            inputT2.setAttribute('data-nome', treinadores[inputT2.value - 1].nome)
+            atualizarPreviewP(p2, inputT2, 'nome_p2', 'img_p2')
+            if(inputT1.value == inputT2.value) btnUpdate.disabled = true
+            else btnUpdate.disabled = false   
+            atualizarVencedor('tv2', inputT2)   
+        })
+
+        p1.addEventListener('change', () => {
+            atualizarPreviewP(p1, inputT1, 'nome_p1', 'img_p1')
+        })
+        
+        p2.addEventListener('change', () => {
+            atualizarPreviewP(p2, inputT2, 'nome_p2', 'img_p2')
+        })
+
+        document.getElementById('form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            if(event.submitter.id == 'btnUpdate') {
+                if(p1.value == '' || p1.value == undefined || p1.value == null) {
+                    alert('Selecione o pokemon 1!')
+                    return
+                }
+                
+                if(p2.value == '' || p2.value == undefined || p2.value == null) {
+                    alert('Selecione o pokemon 2!')
+                    return
+                }
+                event.target.action = '/atualizarBatalha'
+            } else {
+                event.target.action = '/deletarBatalha'
+            }
+
+            event.target.submit()
+        })
+    </script>
+</body>
+</html>

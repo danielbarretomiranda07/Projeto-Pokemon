@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa Pokemon</title>
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/card-pokemon.css">
+    <link rel="stylesheet" href="/css/search.css">
+</head>
+<body>
+    <nav>
+        <a href="/pesquisarTreinador" class="">Pesquisar em Treinadores</a>
+        <a href="/pesquisarPokemon" class="ativo">Pesquisar em Pokemons</a>
+        <a href="/pesquisarBatalha" class="">Pesquisar em Batalhas</a>
+    </nav>
+    <div>
+        <a href="/cadastrarPokemon" class="btn-cadastrar">Cadastrar Pokemon</a>
+    </div>
+    <form action="/pesquisarPokemon" method="get">
+        <input type="search" name="pesquisa" placeholder="Pesquisar em nome ou tipo ou nível">
+        <button type="submit">Pesquisar</button>
+    </form>
+    <h1 class="titulo">Lista de Pokemons</h1>
+    <div class="container">
+        <% if(pokemons.length != 0) { %>
+            <% pokemons.forEach((pokemon) => { %>
+                <a href="/informacoesPokemon?id_pokemon=<%= pokemon.id_pokemon %>" class="card">
+                    <h2 class="nome"><%= pokemon.nome %></h2>
+                    <div class="imagem">
+                        <img src="<%= pokemon.img %>">
+                    </div>
+                    <div class="texto">
+                        <p class="tipo">Tipo: <%=pokemon.tipo %></p>
+                        <p class="lv">Nível: <%=pokemon.nvl %></p>
+                    </div>
+                </a>
+            <% }) %>
+        <% } else { %>
+            <h2 class="aviso">Não foi encontrado pokemons. <a href="/pesquisarPokemon">Voltar</a>.</h2>
+        <% } %>
+    </div>
+</body>
+</html>

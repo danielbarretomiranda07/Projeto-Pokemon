@@ -1,0 +1,66 @@
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding: 20px;
+}
+
+.container a:hover {
+    border: solid 5px #be0a0a;
+}
+
+.card {
+    text-decoration: none;
+    width: calc(20% - 20px);
+    background-color: rgb(116, 92, 92);
+    border-radius: 15px;
+    padding: 1%;
+    text-align: center;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 1% 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: solid 5px rgb(168, 155, 155);
+    transition: 0.3s ease-in-out;
+}
+
+.card * {
+    justify-content: center;
+}
+
+.nome {
+    font-size: 1.5em;
+}
+
+.imagem {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imagem img {
+    margin: 2% 0;
+    width: 50%;
+    object-fit: cover;
+}
+
+.card .texto {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.card .texto * {
+    font-size: 1.1em;
+    margin: 5px 0;
+}
+
+.card:hover {
+    transform: scale(105%);
+}

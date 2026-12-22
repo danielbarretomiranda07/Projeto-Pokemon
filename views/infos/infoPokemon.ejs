@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/infoPokemon.css">
+    <link rel="stylesheet" href="/css/form.css">
+    <link rel="stylesheet" href="/css/card-pokemon.css">
+    <title>Modificar <%= pokemon.nome %></title>
+</head>
+<body>
+    <a href="/pesquisarPokemon" class="btn-voltar">Voltar</a>
+    <h1 class="titulo">Modificar Pokemon</h1>
+    <form class="form" action="/atualizarPokemon" method="post" id="formulario">
+        <div class="main" id="form">
+            <div class="linha">
+                <label>ID: </label>
+                <input type="text" value="<%= pokemon.id_pokemon %>" disabled style="background-color: rgb(180, 157, 157);">
+                <input type="text" name="inputIdHidden" hidden value="<%= pokemon.id_pokemon %>">
+            </div>
+            <div class="linha">
+                <label>Nome: </label>
+                <input type="text" name="inputNome" value="<%= pokemon.nome %>">
+            </div>
+            <div class="linha">
+                <label>Tipo: </label>
+                <input type="text" name="inputTipo" value="<%= pokemon.tipo %>">
+            </div>
+            <div class="linha">
+                <label>Nivel: </label>
+                <input type="number" name="inputNvl" value="<%= pokemon.nvl %>">
+            </div>
+            <div class="linha">
+                <label>Imagem: </label>
+                <textarea value="<%= pokemon.img %>" name="inputImg"><%= pokemon.img %></textarea>
+            </div>
+            <div class="linha">
+                <label for="inputTreinador">Treinador: </label>
+                <select name="inputTreinador" id="inputTreinador">
+                </select>
+            </div>
+            <div class="linha">
+                <button type="submit" id="btnUpdate">Atualizar</button>
+                <button type="submit" id="btnDelete">Excluir</button>
+            </div>
+        </div>
+        <div class="card">
+            <h2 class="nome" id="inputNomePreview"><%= pokemon.nome %></h2>
+            <div class="imagem">
+                <img id="imgPokemon" src="<%= pokemon.img %>">
+            </div>
+            <div class="texto">
+                <p class="tipo">Tipo: <span id="inputTipoPreview"><%= pokemon.tipo %></span></p>
+                <p class="lv">Nível: <span id="inputNvlPreview"><%= pokemon.nvl %></span></p>
+            </div>
+        </div>
+    </form>
+    <script>
+        form.addEventListener('input', (event) => {
+            const input = event.target;
+
+            if(input.name != 'inputImg') {
+                document.getElementById(`${input.name}Preview`).innerHTML = input.value
+            } else {
+                document.getElementById('imgPokemon').src = input.value
+            }
+        })
+
+        document.getElementById('formulario').addEventListener('submit', (event) => {
+            const formulario = event.target
+
+            if(event.submitter.id == 'btnDelete') {
+                if(!confirm('Excluir este pokemon e as batalhas dele?')) {
+                    event.preventDefault()
+                    return
+                }
+                formulario.action = '/deletarPokemon'
+                return
+            }
+
+            const campos = ['inputNome', 'inputTipo', 'inputNvl', 'inputImg', 'inputTreinador']
+
+            if(campos.some(nome => formulario.elements[nome].value == '')) {
+                event.preventDefault()
+                alert('Preencha todos os campos!')
+                return
+            }
+
+            formulario.action = '/atualizarPokemon'
+        })
+
+        let id_pokemon = "<%= pokemon.id_pokemon %>"
+
+        fetch(`/listaTreinadores`)
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(treinador => {
+                    let option = document.createElement('option')
+                    option.value = treinador.id_treinador
+                    option.innerHTML = treinador.nome
+                    document.getElementById('inputTreinador').appendChild(option)
+                })
+            })
+            .then(() => {
+                fetch(`/listaTreinadorPokemon?id_pokemon=${id_pokemon}`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('inputTreinador').value = data[0].id_treinador
+                })
+            })
+    </script>
+</body>
+</html>

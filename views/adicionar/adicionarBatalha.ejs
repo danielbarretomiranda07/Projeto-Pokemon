@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Batalha</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/form.css">
+    <link rel="stylesheet" href="/css/card-batalha.css">
+</head>
+<body>
+    <a href="/pesquisarBatalha" class="btn-voltar">Voltar</a>
+    <h1 class="titulo">Cadastrar Batalha</h1>
+    <form method="post" action="/insertBatalha" id="form" class="form">
+        <div class="main" style="margin: 0;">
+            <div class="linha"><h3>Informações Treinador 1:</h3></div>
+            <div class="linha">
+                <label for="inputIdTreinador1">Treinador:</label>
+                <select id="inputIdTreinador1" name="inputIdTreinador1">
+                    <option value="" hidden></option>
+                </select>
+            </div>
+            <div class="linha">
+                <label for="inputIdPokemon1">Pokemon:</label>
+                <select name="inputIdPokemon1" id="inputIdPokemon1"></select>
+            </div>
+            <div class="linha"><h3>Informações Treinador 2:</h3></div>
+            <div class="linha">
+                <label for="inputIdTreinador2">Treinador:</label>
+                <select id="inputIdTreinador2" name="inputIdTreinador2">
+                    <option value="" hidden></option>
+                </select>
+            </div>
+            <div class="linha">
+                <label for="inputPokemon2">Pokemon:</label>
+                <select name="inputIdPokemon2" id="inputIdPokemon2"></select>
+            </div>
+            <div class="linha top-space">
+                <label for="selectTv">Vencedor:</label>
+                <select id="inputIdTreinadorVencedor" name="inputIdTreinadorVencedor">
+                    <option value="" hidden></option>
+                    <option id="tv1" value="">Treinador 1</option>
+                    <option id="tv2" value="">Treinador 2</option>
+                </select>            
+            </div>
+            <div class="linha">
+                <label for="inputData">Data:</label>
+                <input type="date" name="inputData" id="inputData">
+            </div>
+            <button type="submit" id="btn">Cadastrar</button>
+        </div>
+    </form>
+
+    <h1 class="titulo">Preview</h1>
+    <div class="container">
+        <div class="card">
+            <div class="oponente tamanho">
+                <h3 class="nome-p" id="nome_p1">Pokemon 1</h3>
+                <div class="imagem">
+                    <img id="img_p1" width="30%" src="https://dummyimage.com/300x400/ffffff/ffffff">
+                </div>
+                <h3 class="nome-t" id="nome_t1">Treinador: Treinador 1</h3>
+            </div>
+            <div class="tamanho">
+                <h2 class="dourado" id="nome_tv">Vencedor: Vencedor</h2>
+                <h1>X</h1>
+                <h2 id="data">XX/XX/XXXX</h2>
+            </div>
+            <div class="oponente tamanho">
+                <h3 class="nome-p" id="nome_p2">Pokemon 2</h3>
+                <div class="imagem">
+                    <img id="img_p2" width="30%" src="https://dummyimage.com/300x400/ffffff/ffffff">
+                </div>
+                <h3 class="nome-t" id="nome_t2">Treinador: Treinador 2</h3>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        function optsTreinador(treinador) {
+            let option = document.createElement('option')
+            option.value = treinador.id_treinador
+            option.innerHTML = `(${treinador.id_treinador}) ${treinador.nome}`
+            return option
+        }
+
+        fetch('/listaTreinadores')
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(treinador => {
+                    document.getElementById('inputIdTreinador1').appendChild(optsTreinador(treinador))
+                    document.getElementById('inputIdTreinador2').appendChild(optsTreinador(treinador))
+                    document.getElementById('inputIdPokemon1').disabled = true
+                    document.getElementById('inputIdPokemon2').disabled = true
+                })
+            })
+
+        function atualizarForm(e, n_) {
+            let _n = n_ == 1 ? 2 : 1
+            let input = 'inputIdPokemon'
+
+            document.getElementById(input + n_). disabled = false
+            document.getElementById('btn').disabled = (e.target.value == document.getElementById('inputIdTreinador' + _n).value) ? true : false
+
+            document.getElementById(input + n_).innerHTML = ''
+            fetch(`/listaTreinadorPokemon?id_treinador=${e.target.value}`)
+                .then(response => response.json())
+                .then(data => {
+                    data.forEach(treinadorPokemon => {
+                        let option = document.createElement('option')
+                        option.value = treinadorPokemon.id_pokemon
+                        option.innerHTML = treinadorPokemon.nome_p
+                        document.getElementById(input + n_).appendChild(option)
+                    });
+                })
+            
+                document.getElementById('tv' + n_).value = e.target.value
+                
+        }
+
+        document.getElementById('inputIdTreinador1').addEventListener('change', (event) => {
+            atualizarForm(event, 1)
+            
+        })
+        
+        document.getElementById('inputIdTreinador2').addEventListener('change', (event) => {
+            atualizarForm(event, 2)
+        })
+
+        function isNull(id) {
+            return document.getElementById(id).value == '' || document.getElementById(id).value == undefined || document.getElementById(id).value == null
+        }
+
+        document.getElementById('form').addEventListener('submit', (event) => {
+            event.preventDefault()
+
+            if(isNull('inputIdTreinador1')) return alert('Selecione o treinador 1!')
+            if(isNull('inputIdPokemon1')) return alert('Selecione o pokemon 1!')
+            if(isNull('inputIdTreinador2')) return alert('Selecione o treinador 2!')
+            if(isNull('inputIdPokemon2')) return alert('Selecione o pokemon 2!')
+            if(isNull('inputIdTreinadorVencedor')) return alert('Selecione o treinador vencedor!')
+            if(isNull('inputData')) return alert('Selecione a data da batalha!')
+            console.log('teste')
+            event.target.submit()
+        })
+    </script>
+</body>
+</html>

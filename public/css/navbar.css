@@ -1,0 +1,29 @@
+nav {
+    background-color: #8b0000;
+    display: flex;
+    justify-content: space-evenly;
+    height: 8vh;
+}
+
+nav a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    flex: 1; 
+    height: 100%;
+    font-size: 1.2em;
+}
+    
+nav a:hover {
+    background-color: #600000;
+    transition: background-color 0.3s ease;
+}
+
+nav .ativo {
+    background-color: #600000;
+    transition: background-color 0.3s ease;
+}
