@@ -1,14 +1,14 @@
-# Trabalho Pokémon
+# Projeto Pokémon
 
-Sistema web para gerenciar pokémons, treinadores e batalhas, desenvolvido como projeto final de uma matéria do último ano do curso técnico em Informática do CEFET.
+Sistema web para gerenciar pokemons, treinadores e batalhas, desenvolvido como projeto final de uma matéria do último ano do curso técnico em Informática do CEFET.
 
 ## Funcionalidades
 
-- Cadastro, edição e exclusão de pokémons, treinadores e batalhas
-- Pesquisa de pokémons por nome, tipo ou nível
+- Cadastro, edição e exclusão de pokemons, treinadores e batalhas
+- Pesquisa de pokemons por nome, tipo ou nível
 - Pesquisa de treinadores por nome, cidade ou idade
 - Pesquisa de batalhas por treinador ou pokémon
-- Pré-visualização das alterações em pokémons e batalhas
+- Pré-visualização das alterações em pokemons e batalhas
 
 ## Tecnologias
 
@@ -40,6 +40,31 @@ Você precisa ter instalados o [Node.js](https://nodejs.org) e o [XAMPP](https:/
 
 A conexão usa o usuário `root` sem senha, padrão do XAMPP. Se o seu MySQL for diferente, ajuste os dados no `app.js`.
 
-## Observação
+## Telas
 
-Excluir um pokémon ou um treinador também apaga as batalhas em que ele participou.
+<p align="center">
+  <b>Pokemons</b><br>
+  <img src="screenshots/pesquisa-pokemons.png" alt="Lista de pokemons" width="70%">
+</p>
+
+<p align="center">
+  <b>Batalhas</b><br>
+  <img src="screenshots/pesquisa-batalhas.png" alt="Lista de batalhas" width="70%">
+</p>
+
+<p align="center">
+  <b>Treinadores</b><br>
+  <img src="screenshots/pesquisa-treinadores.png" alt="Lista de treinadores" width="70%">
+</p>
+
+<p align="center">
+  <b>Cadastro de Pokemon</b><br>
+  <img src="screenshots/cadastro-pokemons.png" alt="Cadastro de pokemon" width="70%">
+</p>
+
+<p align="center">
+  <b>Modificação de Batalha</b><br>
+  <img src="screenshots/modificar-batalhas.png" alt="Modificação de batalha" width="70%">
+</p>
+
+> O sistema também tem telas para cadastrar treinadores e batalhas e para modificar pokémons e treinadores.

@@ -11,74 +11,78 @@
 <body>
     <a href="/pesquisarBatalha" class="btn-voltar">Voltar</a>
     <h1 class="titulo">Modificar Batalha</h1>
-    <form method="post" action="/atualizarBatalha" id="form" class="form">
-        <div class="main" style="margin: 0;">
-            <div class="linha">
-                <label for="inputId">ID Batalha: </label> 
-                <input type="text" name="inputId" disabled value="<%= batalha.id_batalha %>"><input hidden type="text" name="inputIdHidden" value="<%= batalha.id_batalha %>">
-            </div>
-            <div class="linha"><h3>Informações Treinador 1:</h3></div>
-            <div class="linha">
-                <label for="inputIdTreinador1">ID:</label>
-                <input type="number" min="1" max="<%= treinadores.length %>" id="inputIdTreinador1" name="inputIdTreinador1" value="<%= batalha.id_t1 %>" data-nome="<%= batalha.nome_t1 %>">
-            </div>
-            <div class="linha">
-                <label for="inputIdPokemon1">Pokemon:</label>
-                <select name="inputIdPokemon1" id="selectP1" data-nome="<%= batalha.nome_p1 %>">
-                </select>
-            </div>
-            <div class="linha"><h3>Informações Treinador 2:</h3></div>
-            <div class="linha">
-                <label for="inputIdTreinador2">ID:</label>
-                <input type="number" min="1" max="<%= treinadores.length %>" id="inputIdTreinador2" name="inputIdTreinador2" value="<%= batalha.id_t2 %>" data-nome="<%= batalha.nome_t2 %>">
-            </div>
-            <div class="linha">
-                <label for="inputPokemon2">Pokemon:</label>
-                <select name="inputIdPokemon2" id="selectP2" data-nome="">
-                </select>
-            </div>
-            <div class="linha">
-                <h3>Vencedor:</h3>
-                <select id="selectTV" name="inputIdTreinadorVencedor" value="<%= batalha.id_tv %>">
-                    <option id="tv1" value="<%= batalha.id_t1 %>" data-nome="<%= batalha.nome_t1 %>">Treinador 1</option>
-                    <option id="tv2" value="<%= batalha.id_t2 %>" data-nome="<%= batalha.nome_t2 %>">Treinador 2</option>
-                </select>            
-            </div>
-            <div class="linha">
-                <% const data = batalha.data.toISOString().substring(0, 10) %>
-                Data: <input type="date" name="inputData" value="<%= data %>">
-            </div>
-            <div class="linha">
-                <button type="submit" id="btnUpdate">Atualizar</button>
-                <button type="submit" id="btnDelete">Excluir</button>
-            </div>
-        </div>
-    </form>
-
-    <h1 class="titulo">Preview</h1>
-    <div class="container">
-        <div class="card">
-            <div class="oponente tamanho">
-                <h3 class="nome-p" id="nome_p1"><%= batalha.nome_p1 %></h3>
-                <div class="imagem">
-                    <img id="img_p1" width="30%" src=<%= batalha.img_p1 %>>
+    <div class="lado-a-lado">
+        <form method="post" action="/atualizarBatalha" id="form" class="form">
+            <div class="main" style="margin: 0;">
+                <div class="linha">
+                    <label for="inputId">ID Batalha: </label> 
+                    <input type="text" name="inputId" disabled value="<%= batalha.id_batalha %>"><input hidden type="text" name="inputIdHidden" value="<%= batalha.id_batalha %>">
                 </div>
-                <h3 class="nome-t" id="nome_t1">Treinador: <%= batalha.nome_t1 %></h3>
-            </div>
-            <div class="tamanho">
-                <h2 class="dourado" id="nome_tv">Vencedor: <%= batalha.nome_tv %></h2>
-                <h1>X</h1>
-                <h2 id="data"><%= batalha.data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }) %></h2>
-            </div>
-            <div class="oponente tamanho">
-                <h3 class="nome-p" id="nome_p2"><%= batalha.nome_p2 %></h3>
-                <div class="imagem">
-                    <img id="img_p2" width="30%" src=<%= batalha.img_p2 %>>
+                <div class="linha"><h3>Informações Treinador 1:</h3></div>
+                <div class="linha">
+                    <label for="inputIdTreinador1">ID:</label>
+                    <input type="number" min="1" max="<%= treinadores.length %>" id="inputIdTreinador1" name="inputIdTreinador1" value="<%= batalha.id_t1 %>" data-nome="<%= batalha.nome_t1 %>">
                 </div>
-                <h3 class="nome-t" id="nome_t2">Treinador: <%= batalha.nome_t2 %></h3>
+                <div class="linha">
+                    <label for="inputIdPokemon1">Pokemon:</label>
+                    <select name="inputIdPokemon1" id="selectP1" data-nome="<%= batalha.nome_p1 %>">
+                    </select>
+                </div>
+                <div class="linha"><h3>Informações Treinador 2:</h3></div>
+                <div class="linha">
+                    <label for="inputIdTreinador2">ID:</label>
+                    <input type="number" min="1" max="<%= treinadores.length %>" id="inputIdTreinador2" name="inputIdTreinador2" value="<%= batalha.id_t2 %>" data-nome="<%= batalha.nome_t2 %>">
+                </div>
+                <div class="linha">
+                    <label for="inputPokemon2">Pokemon:</label>
+                    <select name="inputIdPokemon2" id="selectP2" data-nome="">
+                    </select>
+                </div>
+                <div class="linha">
+                    <h3>Vencedor:</h3>
+                    <select id="selectTV" name="inputIdTreinadorVencedor" value="<%= batalha.id_tv %>">
+                        <option id="tv1" value="<%= batalha.id_t1 %>" data-nome="<%= batalha.nome_t1 %>">Treinador 1</option>
+                        <option id="tv2" value="<%= batalha.id_t2 %>" data-nome="<%= batalha.nome_t2 %>">Treinador 2</option>
+                    </select>            
+                </div>
+                <div class="linha">
+                    <% const data = batalha.data.toISOString().substring(0, 10) %>
+                    Data: <input type="date" name="inputData" value="<%= data %>">
+                </div>
+                <div class="linha">
+                    <button type="submit" id="btnUpdate">Atualizar</button>
+                    <button type="submit" id="btnDelete">Excluir</button>
+                </div>
+            </div>
+        </form>
+        <div class="preview">
+            <h1 class="titulo">Preview</h1>
+            <div class="container">
+                <div class="card">
+                    <div class="oponente tamanho">
+                        <h3 class="nome-p" id="nome_p1"><%= batalha.nome_p1 %></h3>
+                        <div class="imagem">
+                            <img id="img_p1" width="30%" src=<%= batalha.img_p1 %>>
+                        </div>
+                        <h3 class="nome-t" id="nome_t1">Treinador: <%= batalha.nome_t1 %></h3>
+                    </div>
+                    <div class="tamanho">
+                        <h2 class="dourado" id="nome_tv">Vencedor: <%= batalha.nome_tv %></h2>
+                        <h1>X</h1>
+                        <h2 id="data"><%= batalha.data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }) %></h2>
+                    </div>
+                    <div class="oponente tamanho">
+                        <h3 class="nome-p" id="nome_p2"><%= batalha.nome_p2 %></h3>
+                        <div class="imagem">
+                            <img id="img_p2" width="30%" src=<%= batalha.img_p2 %>>
+                        </div>
+                        <h3 class="nome-t" id="nome_t2">Treinador: <%= batalha.nome_t2 %></h3>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
+
     <script>
         const inputT1 = document.getElementById('inputIdTreinador1')
         const inputT2 = document.getElementById('inputIdTreinador2')

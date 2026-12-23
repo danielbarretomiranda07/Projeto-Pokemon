@@ -1,3 +1,5 @@
+/* card-batalha */
+
 .container {
     display: flex;
     flex-direction: column;
@@ -83,3 +85,68 @@
     align-content: end;
 }
 
+/* preview ao lado do formulário */
+.lado-a-lado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 0 20px 40px;
+}
+
+.lado-a-lado .form {
+    flex: 0 1 640px;
+}
+
+.lado-a-lado .main {
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.preview {
+    flex: 1 1 500px;
+    max-width: 800px;
+}
+
+.preview .titulo {
+    margin-top: 0;
+}
+
+.preview .container {
+    padding: 0;
+}
+
+.preview .card {
+    width: 100%;
+    height: auto;
+    min-height: 420px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.preview .card:hover {
+    transform: none;
+}
+
+.preview .tamanho {
+    height: auto;
+}
+
+.preview .nome-p,
+.preview .nome-t {
+    height: auto;
+}
+
+.preview .imagem {
+    width: 100%;
+}
+
+.preview .imagem img {
+    width: 80%;
+    max-width: 180px;
+    height: 220px;
+    object-fit: contain;
+}
