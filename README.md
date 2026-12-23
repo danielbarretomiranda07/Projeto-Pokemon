@@ -1,8 +1,8 @@
 # Projeto Pokémon
 
-Sistema web para gerenciar pokemons, treinadores e batalhas, desenvolvido como projeto final de uma matéria do último ano do curso técnico em Informática do CEFET.
-
 **Português** | [English](README.en.md)
+
+Sistema web para gerenciar pokemons, treinadores e batalhas, desenvolvido como projeto final de uma matéria do último ano do curso técnico em Informática do CEFET.
 
 ## Funcionalidades
 
